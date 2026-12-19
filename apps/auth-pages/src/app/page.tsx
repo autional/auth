@@ -884,6 +884,12 @@ export default function LoginPage() {
 	);
 
 	// 页脚法律/信任链：按「已解析租户」拼链（脏 slug 回落绝对链），与 AuthCard 页脚同口径
+	const hideTrustCenter =
+		typeof window !== 'undefined' &&
+		String(
+			(window as Window & { __APP_CONFIG__?: { VITE_BRAND_NAME?: string } }).__APP_CONFIG__
+				?.VITE_BRAND_NAME || '',
+		) === '快登录';
 	const legalFooter = (
 		<div className="flex flex-wrap justify-center gap-x-4 gap-y-1 pt-4 text-xs text-[var(--color-text-muted)]">
 			<Link
@@ -898,14 +904,16 @@ export default function LoginPage() {
 			>
 				{t('auth.termsOfService')}
 			</Link>
-			<a
-				href={crossAppUrl(TRUST_CENTER_URL())}
-				target="_blank"
-				rel="noopener noreferrer"
-				className="hover:underline"
-			>
-				{t('auth.trustCenter')}
-			</a>
+			{!hideTrustCenter && (
+				<a
+					href={crossAppUrl(TRUST_CENTER_URL())}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="hover:underline"
+				>
+					{t('auth.trustCenter')}
+				</a>
+			)}
 		</div>
 	);
 

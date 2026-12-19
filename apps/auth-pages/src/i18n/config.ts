@@ -13,13 +13,33 @@ import zhCN from './locales/zh-CN.json';
 import enUS from './locales/en-US.json';
 import { FALLBACK_LANG, localeOf } from '@/lib/site-env';
 
+function brandCopy(bundle: Record<string, unknown>, brandName: string): Record<string, unknown> {
+	if (!brandName || brandName === 'Autional') return bundle;
+	const next = Object.fromEntries(
+		Object.entries(bundle).map(([key, value]) => [
+			key,
+			typeof value === 'string' ? value.replaceAll('Autional', brandName) : value,
+		]),
+	);
+	if (brandName === '快登录') {
+		next['login.title'] = '欢迎回来';
+		next['auth.login.title'] = '欢迎回来';
+	}
+	return next;
+}
+
+const brandName =
+	typeof window !== 'undefined'
+		? String((window as Window & { __APP_CONFIG__?: { VITE_BRAND_NAME?: string } }).__APP_CONFIG__?.VITE_BRAND_NAME || '')
+		: '';
+
 i18n
 	.use(LanguageDetector)
 	.use(initReactI18next)
 	.init({
 		resources: {
-			'zh-CN': { translation: zhCN },
-			'en-US': { translation: enUS },
+			'zh-CN': { translation: brandCopy(zhCN, brandName) },
+			'en-US': { translation: brandCopy(enUS, brandName) },
 		},
 		fallbackLng: localeOf(FALLBACK_LANG),
 		// keySeparator: false — dots in keys are literal characters, not path separators.
