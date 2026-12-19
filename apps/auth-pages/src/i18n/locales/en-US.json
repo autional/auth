@@ -897,6 +897,7 @@
   "auth.oauth.scopeOpenid": "Access your basic identity information",
   "auth.oauth.scopeProfile": "Access your profile information",
   "auth.oauth.scopeEmail": "Access your email address",
+  "auth.oauth.scopeRead": "Read your account data",
   "auth.oauth.scopePhone": "Access your phone number",
   "auth.oauth.scopeAddress": "Access your address information",
   "auth.oauth.scopeOfflineAccess": "Maintain persistent login state",

@@ -902,6 +902,7 @@
   "auth.oauth.scopeOpenid": "获取您的基本身份信息",
   "auth.oauth.scopeProfile": "获取您的个人资料",
   "auth.oauth.scopeEmail": "获取您的邮箱地址",
+  "auth.oauth.scopeRead": "读取您的账号数据",
   "auth.oauth.scopePhone": "获取您的手机号",
   "auth.oauth.scopeAddress": "获取您的地址信息",
   "auth.oauth.scopeOfflineAccess": "长期保持登录状态",
