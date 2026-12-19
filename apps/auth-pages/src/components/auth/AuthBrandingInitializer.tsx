@@ -6,6 +6,13 @@ import { BrandingInitializer, extractBranding } from '@autional/shared/branding'
 import { tenantSlugFromPath } from '@/lib/tenant-store';
 import { useTenantAuthConfigBySlug } from '@/hooks/use-tenant-auth-config';
 
+function defaultTenantSlug(): string {
+	if (typeof window === 'undefined') return '';
+	const cfg = (window as Window & { __APP_CONFIG__?: Record<string, unknown> }).__APP_CONFIG__;
+	const value = cfg?.VITE_DEFAULT_TENANT_SLUG;
+	return typeof value === 'string' ? value.trim() : '';
+}
+
 /**
  * auth 站专属的品牌接线。
  *
@@ -20,7 +27,10 @@ import { useTenantAuthConfigBySlug } from '@/hooks/use-tenant-auth-config';
  */
 export function AuthBrandingInitializer() {
 	const location = useLocation();
-	const slug = useMemo(() => tenantSlugFromPath(location.pathname) ?? null, [location.pathname]);
+	const slug = useMemo(
+		() => tenantSlugFromPath(location.pathname) ?? (defaultTenantSlug() || null),
+		[location.pathname],
+	);
 	const { data: slugAuthConfig } = useTenantAuthConfigBySlug(slug);
 	const fallback = useMemo(() => extractBranding(slugAuthConfig?.branding), [slugAuthConfig]);
 

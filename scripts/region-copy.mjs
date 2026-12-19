@@ -23,3 +23,10 @@ export const REGION_COPY = {
     ],
   },
 };
+
+if (process.env.BRAND === 'kuaidenglu') {
+  REGION_COPY.zh.title = '快登录 · 身份认证';
+  REGION_COPY.zh.description = '快登录身份认证 —— 登录、注册、多因素认证与单点登录。';
+  REGION_COPY.en.title = 'Kuaidenglu Auth';
+  REGION_COPY.en.description = 'Kuaidenglu Auth — sign-in, registration, multi-factor authentication, and single sign-on.';
+}

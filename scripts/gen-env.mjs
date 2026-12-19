@@ -18,6 +18,8 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const buildEnv = readBuildEnv();
 const copy = REGION_COPY[buildEnv.defaultLang];
 const publicDir = join(root, 'apps', 'auth-pages', 'public');
+const defaultTenantSlug = (process.env.VITE_DEFAULT_TENANT_SLUG || '').trim();
+const brandName = (process.env.BRAND_NAME || (process.env.BRAND === 'kuaidenglu' ? '快登录' : 'Autional')).trim();
 
 const write = (rel, content) => {
   const file = join(publicDir, rel);
@@ -50,7 +52,9 @@ write(
   VITE_PORTAL_CONFIG: {
 ${portalConfig}
   },
-  VITE_API_BASE_URL: "${apiBase}"
+  VITE_API_BASE_URL: "${apiBase}",
+  VITE_DEFAULT_TENANT_SLUG: ${JSON.stringify(defaultTenantSlug)},
+  VITE_BRAND_NAME: ${JSON.stringify(brandName)}
 };
 `,
 );

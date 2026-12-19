@@ -15,6 +15,13 @@ import {
 } from '@autional/shared';
 import { pickSessionSlug } from '@/lib/tenant-store';
 
+function defaultTenantSlug(): string {
+	if (typeof window === 'undefined') return '';
+	const cfg = (window as Window & { __APP_CONFIG__?: Record<string, unknown> }).__APP_CONFIG__;
+	const value = cfg?.VITE_DEFAULT_TENANT_SLUG;
+	return typeof value === 'string' ? value.trim() : '';
+}
+
 /**
  * auth 入口路由（裸根 `/` 与 `/login`）。唯一选择器是 brand，这里只做三分支收口：
  *
@@ -126,6 +133,12 @@ export function EntryRouter() {
 				`/${slug}/${redirect ? 'login' : 'dashboard'}${redirect ? location.search : ''}`,
 				{ replace: true },
 			);
+			return;
+		}
+		const fallbackSlug = defaultTenantSlug();
+		if (fallbackSlug) {
+			traceEvent('entry-route', { to: `/${fallbackSlug}/login` });
+			navigate(`/${fallbackSlug}/login${location.search}`, { replace: true });
 			return;
 		}
 		const brand = getPortalUrl('brand');
