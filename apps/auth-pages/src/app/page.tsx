@@ -158,6 +158,12 @@ export default function LoginPage() {
 	const slugConfigLoading = pageInit.authConfig.isLoading;
 	const availableOAuthProviders = pageInit.oauthProviders.data;
 	const oauthLoading = pageInit.oauthProviders.isLoading;
+	const isKdlBrand =
+		typeof window !== 'undefined' &&
+		String(
+			(window as Window & { __APP_CONFIG__?: { VITE_BRAND_NAME?: string } }).__APP_CONFIG__
+				?.VITE_BRAND_NAME || '',
+		) === '快登录';
 	const publicTenants = pageInit.publicTenants.data;
 
 	const slugConfigFailed = useMemo(() => {
@@ -226,7 +232,7 @@ export default function LoginPage() {
 	// （已含租户三态过滤、runtime 可用性过滤、union 自环过滤）。
 	// 不再用 `authConfig.oauthProviders` 二次过滤：该字段在生产读链恒为空（历史死字段），
 	// 二次过滤会造成「服务端已关闭但前端仍显示」或反之。
-	const oauthProviders = availableOAuthProviders;
+	const oauthProviders = isKdlBrand ? [] : availableOAuthProviders;
 
 	// 守卫只跑一次：等 slug 配置探测有结果后再判定（AUTH-04 骨架态语义 ——
 	// slugConfigLoading 期间 autoRedirectChecking 恒真，页面停留 spinner，
