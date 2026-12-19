@@ -82,13 +82,13 @@ export default defineConfig({
       manifest: {
         id: '/',
         name: copy.title,
-        short_name: buildEnv.defaultLang === 'zh' ? '身份认证' : 'Auth',
+        short_name: process.env.BRAND === 'kuaidenglu' ? '快登录' : buildEnv.defaultLang === 'zh' ? '身份认证' : 'Auth',
         description: copy.description,
         lang: copy.locale,
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        theme_color: '#003153',
+        theme_color: process.env.BRAND === 'kuaidenglu' ? '#0052cc' : '#003153',
         background_color: '#ffffff',
         icons: [
           { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },

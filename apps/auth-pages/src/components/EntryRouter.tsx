@@ -115,6 +115,12 @@ export function EntryRouter() {
 			navigate(`/${redirectSlug}/login`, { replace: true });
 			return;
 		}
+		const fallbackSlug = defaultTenantSlug();
+		if (fallbackSlug) {
+			traceEvent('entry-route', { to: `/${fallbackSlug}/login` });
+			navigate(`/${fallbackSlug}/login`, { replace: true });
+			return;
+		}
 		const brand = getPortalUrl('brand');
 		if (!brand) return; // 未配置 brand 门户时保持当前页，避免死循环
 		// 回落同样不携带回程：登出 = 重新选择，而不是回到刚才的位置
